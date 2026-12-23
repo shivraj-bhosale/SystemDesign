@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LLD Learning Roadmap | Java/C++</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--panel:#fff;--text:#20242b;--muted:#68717d;--line:#e4e7eb;--accent:#315fba;--accent_soft:#edf3ff;--good:#18794e;--shadow:0 2px 10px rgba(20,30,50,.045);--java:#b4530a;--java_soft:#fff1e6;--cpp:#2453b3;--cpp_soft:#e8f0ff}
+[data-theme="dark"]{color-scheme:dark;--bg:#15181d;--panel:#1e232b;--text:#edf0f4;--muted:#a1aab6;--line:#343b46;--accent:#91b4ff;--accent_soft:#252f43;--good:#65c99a;--shadow:none;--java:#f3a86b;--java_soft:#3a2a1d;--cpp:#9cbcff;--cpp_soft:#1f2b44}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.62 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line)}.wrap{max-width:1080px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}p{margin:7px 0;color:var(--muted)}
+button,.button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.hero{padding:30px 0 25px}.hero p{max-width:760px;font-size:16px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1080px;margin:auto;padding:24px}.summary{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:26px}
+.panel,.phase,.problem,.resource{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.panel{padding:18px}.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.progress_track{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}.progress_fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:20px;font-size:13px}nav a:hover{color:var(--accent);border-color:var(--accent)}
+section{margin:32px 0;scroll-margin-top:18px}.section_intro{margin-bottom:14px}.phase{margin:12px 0;overflow:hidden;scroll-margin-top:18px}.phase_head{padding:16px 18px;display:flex;justify-content:space-between;gap:15px;align-items:flex-start;cursor:pointer}.phase_head p{margin:3px 0}.phase_body{padding:0 18px 18px;border-top:1px solid var(--line)}.phase_body h4{font-size:14px;margin:17px 0 6px}.phase_body ul{padding-left:21px;margin:6px 0}.phase_body li{margin:4px 0}.tag{display:inline-block;font-size:11px;color:var(--accent);background:var(--accent_soft);border-radius:20px;padding:3px 8px;margin:2px 4px 2px 0}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.check{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}.check input{margin-top:5px;accent-color:var(--accent)}.check:has(input:checked){color:var(--muted);background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.card p{font-size:13px}.table_wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:540px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:700;background:var(--bg)}td{font-size:14px}tr:last-child td{border-bottom:0}
+.callout{border-left:3px solid var(--accent);background:var(--accent_soft);padding:13px 15px;border-radius:0 8px 8px 0;margin:14px 0}.muted{color:var(--muted)}.small{font-size:12px}.pattern_group{margin:12px 0}.pattern_group h4{margin:0 0 7px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:13px}
+.step{padding:13px;border:1px solid var(--line);border-radius:9px}.step b{display:block;margin-bottom:3px}.resource a{color:var(--accent)}.resource{padding:14px}
+input[type=search]{width:min(100%,340px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0;margin-top:35px}
+@media(max-width:720px){.wrap,main{padding:17px}.summary,.two,.three{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.top{align-items:flex-start}.phase_head{flex-direction:column}}
+@media print{header .actions,nav,.tracker_actions,.track_switch{display:none!important}body{background:white;color:#111}.panel,.phase,.card{box-shadow:none;break-inside:avoid}}
+
+.page_layout{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start;padding:0 22px}.page_layout main{width:100%;max-width:1080px;margin:0;padding:24px 0}.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;margin-top:24px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.sidebar_title{font-weight:750;margin:0 0 10px}.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:7px;font-size:13px;line-height:1.4}.sidebar a:hover,.sidebar a.active{background:var(--accent_soft);color:var(--accent)}.practice_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.er_notes{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.er_item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.er_item:last-of-type{border-bottom:0}.er_item span{color:var(--muted)}@media(max-width:900px){.page_layout{grid-template-columns:1fr;padding:0 16px}.sidebar{position:relative;top:auto;max-height:none;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.sidebar_title{grid-column:1/-1}.page_layout main{padding:16px 0}.practice_grid{grid-template-columns:1fr}}@media(max-width:480px){.sidebar{grid-template-columns:1fr}.er_item{grid-template-columns:1fr;gap:2px}}@media print{.page_layout{display:block}.sidebar{display:none!important}.page_layout main{max-width:none;padding:0}.sub,.er_notes{break-inside:avoid}}
+/* Alignment, spacing and component consistency */
+header .wrap{max-width:1440px;padding:24px 22px}
+a.button{display:inline-block;text-decoration:none}a.button:hover{border-color:var(--accent)}
+.phase_body ol{padding-left:21px;margin:6px 0}.phase_body ol li{margin:4px 0}
+.card h3,.card h4,.er_notes h4{margin-top:0}.card ul{padding-left:20px;margin:6px 0 0}
+.two .card,.three .card,.practice_grid .card{height:100%}.card strong{display:block}
+.phase_head h3{margin:6px 0 0}.phase_head>span{font-size:18px;line-height:1;flex-shrink:0}.phase_head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.er_item:has(+ .callout){border-bottom:0}.er_notes .callout{margin-bottom:0}
+.flow{display:flex;flex-direction:column;gap:0;margin:9px 0}.flow .step{background:var(--panel)}.flow .step p{margin:2px 0 0;font-size:13px}.flow_arrow{text-align:center;color:var(--muted);line-height:1.6;font-size:14px}
+pre.tree{white-space:pre;overflow-x:auto;margin:0 0 8px;color:var(--text);font:13px/1.7 ui-monospace,Consolas,monospace}
+.step p{font-size:13px}.step .num{display:inline-block;color:var(--accent);font-weight:750;margin-right:4px}
+@media print{.phase_body[hidden]{display:block!important}.phase_head>span{display:none}}
+/* Collapsible sub blocks: practice lists and language specific content */
+.sub{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:var(--panel)}
+.sub>summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none;font-weight:650;font-size:14px}
+.sub>summary::-webkit-details-marker{display:none}.sub>summary::after{content:'＋';margin-left:auto;color:var(--muted);font-weight:400}.sub[open]>summary::after{content:'−'}
+.sub>summary:hover{color:var(--accent)}.sub_meta{font-weight:400;color:var(--muted);font-size:13px}
+.sub_body{padding:2px 14px 14px;border-top:1px solid var(--line)}.sub_body>h4:first-child{margin-top:12px}
+.practice_sub{background:var(--bg)}
+.badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 9px;border-radius:20px;letter-spacing:.03em}
+.badge.java{background:var(--java_soft);color:var(--java)}.badge.cpp{background:var(--cpp_soft);color:var(--cpp)}
+.lang.java{border-left:3px solid var(--java)}.lang.cpp{border-left:3px solid var(--cpp)}
+.lang .untracked_note{display:none;font-weight:400;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:20px;padding:1px 8px}
+.lang.untracked .untracked_note{display:inline-block}.lang.untracked>summary{opacity:.7}
+.track_switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px 12px;font-size:13px}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+[data-theme="dark"] .seg button[aria-pressed="true"]{color:#15181d}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top">
+<div><div class="eyebrow">Software engineering study guide</div><h1>Low Level Design Roadmap</h1></div>
+<div class="actions"><button id="themeButton" type="button">Switch to dark theme</button><button onclick="window.print()" type="button">Print</button></div>
+</div>
+<div class="hero">
+<p>A structured path from object oriented fundamentals to production ready design and software engineering interviews. Learn the reasoning behind each concept, implement it in Java/C++, and apply it to realistic backend problems.</p>
+<div class="actions"><a class="button" href="#tracker">Open learning tracker</a><a class="button" href="#practice">View practice problems</a></div>
+</div>
+</div>
+</header>
+<div class="page_layout"><aside aria-label="Topic index" class="sidebar"><div class="sidebar_title">Topic index</div><a href="#overview">Overview</a><a href="#oop-foundations">1. Programming and OOP foundations</a><a href="#solid-clean-code">2. SOLID principles and clean code</a><a href="#uml-relationships">3. UML and object relationships</a><a href="#design-patterns">4. Design patterns</a><a href="#clean-architecture">5. Advanced object design and clean architecture</a><a href="#database-design">6. Database and transaction design</a><a href="#concurrency">7. Multithreading and concurrency</a><a href="#api-backend">8. API and backend architecture</a><a href="#production-design">9. Advanced production design</a><a href="#workflow">10. LLD interview workflow</a><a href="#practice">Full practice bank</a><a href="#realwork">Real world projects</a><a href="#interviews">Interview preparation</a><a href="#resources">Resources</a><a href="#done">Definition of done</a></aside><main>
+<div class="summary" id="tracker">
+<div class="panel">
+<div class="eyebrow">Your progress</div><h2>Learning tracker</h2>
+<p>Tick topics as you complete them. Your progress is saved in this browser on this device.</p>
+<div class="progress_track"><div class="progress_fill" id="progressFill"></div></div>
+<strong id="progressLabel">0% complete</strong>
+<div class="stats"><div class="stat"><strong id="doneCount">0</strong><span>Completed topics</span></div><div class="stat"><strong id="totalCount">0</strong><span>Total topics</span></div></div>
+<div class="track_switch"><span class="small muted">Track language</span><div aria-label="Track language" class="seg" role="group"><button data-track="java" type="button">Java</button><button data-track="cpp" type="button">C++</button><button data-track="both" type="button">Both</button></div><span class="small muted">Only the chosen language's topics count toward progress.</span></div>
+<div class="actions tracker_actions" style="margin-top:14px"><button id="resetButton" type="button">Reset progress</button><button id="exportButton" type="button">Export progress</button></div>
+</div>
+<div class="panel">
+<div class="eyebrow">Recommended approach</div><h3>Learn by building</h3>
+<p>For each topic, understand the problem first, study the concept, implement a small example, apply it to a design exercise, then explain the tradeoffs aloud.</p>
+<div class="callout"><strong>Primary language: Java/C++</strong><br/>Use Java or C++ for implementations. Java backend exercises use Spring Boot; C++ backend exercises use a plain C++ service with no framework. Language specific material sits in collapsible <span class="badge java">Java</span> and <span class="badge cpp">C++</span> blocks inside each module. Compare the two languages when their differences clarify a concept.</div>
+<p class="small">The roadmap has no fixed calendar. Move forward when you can explain and apply the material, not simply when you have read it.</p>
+</div>
+</div>
+
+<section id="overview">
+<div class="section_intro"><div class="eyebrow">Start here</div><h2>What LLD covers</h2><p>Low Level Design is the process of translating requirements into well structured classes, interfaces, interactions, APIs and data models. Strong LLD balances clarity, extensibility, correctness, testability and operational needs.</p></div>
+<div class="three">
+<div class="card"><h3>Object design</h3><p>Classes, objects, responsibilities, interfaces, relationships and object collaboration.</p></div>
+<div class="card"><h3>Code architecture</h3><p>SOLID, design patterns, layering, domain models, dependency management and clean code.</p></div>
+<div class="card"><h3>Production readiness</h3><p>Persistence, concurrency, transactions, APIs, reliability, testing and failure handling.</p></div>
+</div>
+<div class="callout"><strong>LLD and HLD are related but different.</strong> LLD focuses on code level structure and component behavior. HLD focuses more on service boundaries, deployment, infrastructure and system wide scaling. Some production topics overlap, and should be considered when they affect component correctness.</div>
+</section>
+<section id="roadmap">
+<div class="section_intro"><div class="eyebrow">Core curriculum</div><h2>Detailed learning modules</h2><p>Expand a module to view the concepts, expected understanding and practical work. Use the checkboxes to track individual topics.</p></div>
+<div class="actions" style="margin-bottom:12px"><input id="topicSearch" placeholder="Search topics, concepts or exercises" type="search"/><button id="expandAll" type="button">Expand all</button><button id="collapseAll" type="button">Collapse all</button></div>
+
+<article class="phase" data-search="java c++ cpp oop classes objects constructors encapsulation abstraction inheritance polymorphism interfaces generics templates collections stl exceptions immutability raii smart pointers move semantics rule of five" id="oop-foundations">
+<div class="phase_head"><div><span class="tag">Foundation</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>1. Programming and OOP foundations</h3><p>Understand how to model a problem using objects and Java/C++ language features.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<h4>Object oriented concepts</h4><div class="checklist">
+<label class="check"><input data-topic="Classes and objects" type="checkbox"/>Classes and objects</label><label class="check"><input data-topic="Constructors and initialization" type="checkbox"/>Constructors and object initialization</label>
+<label class="check"><input data-topic="Encapsulation" type="checkbox"/>Encapsulation and access control</label><label class="check"><input data-topic="Abstraction" type="checkbox"/>Abstraction</label>
+<label class="check"><input data-topic="Inheritance" type="checkbox"/>Inheritance and specialization</label><label class="check"><input data-topic="Polymorphism" type="checkbox"/>Compile time and runtime polymorphism</label>
+<label class="check"><input data-topic="Interfaces and abstract classes" type="checkbox"/>Interfaces and abstract classes</label><label class="check"><input data-topic="Composition and association" type="checkbox"/>Association, aggregation, composition and dependency</label>
+</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Java essentials<span class="sub_meta">Access modifiers, static/final, generics, Collections, exceptions, equals/hashCode</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="Access modifiers" type="checkbox"/>Access modifiers</label><label class="check"><input data-topic="Static and final" type="checkbox"/>static and final</label>
+<label class="check"><input data-topic="Overloading and overriding" type="checkbox"/>Overloading and overriding</label><label class="check"><input data-topic="Generics" type="checkbox"/>Generics</label>
+<label class="check"><input data-topic="Collections framework" type="checkbox"/>Collections Framework</label><label class="check"><input data-topic="Exception handling" type="checkbox"/>Exception handling</label>
+<label class="check"><input data-topic="Immutability" type="checkbox"/>Immutability</label><label class="check"><input data-topic="equals and hashCode" type="checkbox"/>equals() and hashCode()</label>
+<label class="check"><input data-topic="Java: Records" type="checkbox"/>Records for immutable data carriers</label><label class="check"><input data-topic="Java: Default interface methods" type="checkbox"/>Default and static interface methods</label>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>C++ essentials<span class="sub_meta">Access specifiers, const, templates, STL, RAII, smart pointers, move semantics</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="C++: Access specifiers" type="checkbox"/>Access specifiers and friend</label><label class="check"><input data-topic="C++: static const constexpr" type="checkbox"/>static, const and constexpr</label>
+<label class="check"><input data-topic="C++: Overloading and virtual functions" type="checkbox"/>Overloading, virtual functions, override and final</label><label class="check"><input data-topic="C++: Templates" type="checkbox"/>Templates</label>
+<label class="check"><input data-topic="C++: STL containers and algorithms" type="checkbox"/>STL containers and algorithms</label><label class="check"><input data-topic="C++: Exceptions and noexcept" type="checkbox"/>Exceptions and noexcept</label>
+<label class="check"><input data-topic="C++: const correctness" type="checkbox"/>const correctness and immutability</label><label class="check"><input data-topic="C++: operator== and std::hash" type="checkbox"/>operator== and std::hash for value types</label>
+<label class="check"><input data-topic="C++: RAII and object lifetime" type="checkbox"/>RAII and object lifetime</label><label class="check"><input data-topic="C++: Rule of zero three five" type="checkbox"/>Rule of zero, three and five</label>
+<label class="check"><input data-topic="C++: Copy and move semantics" type="checkbox"/>Copy and move semantics</label><label class="check"><input data-topic="C++: Smart pointers" type="checkbox"/>Smart pointers: unique_ptr, shared_ptr, weak_ptr</label>
+<label class="check"><input data-topic="C++: Virtual destructors" type="checkbox"/>Virtual destructors for polymorphic base classes</label>
+</div></div></details>
+<h4>Build</h4><p>Implement a small banking application, employee management system and inventory model. Explain why each class exists and which object owns each responsibility.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Class modelling</strong><p>Model a Student, Course and Enrollment system. Identify classes, fields, methods, constructors and object relationships.</p></div><div class="card"><strong>OOP implementation</strong><p>Implement a Shape hierarchy with Circle and Rectangle. Demonstrate encapsulation, abstraction, inheritance and runtime polymorphism in Java/C++.</p></div><div class="card"><strong>Object lifecycle</strong><p>Build a simple Bank Account with deposit, withdrawal, balance validation and immutable transaction records.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="solid dry kiss yagni cohesion coupling dependency injection clean code" id="solid-clean-code">
+<div class="phase_head"><div><span class="tag">Design principles</span><h3>2. SOLID principles and clean code</h3><p>Learn to make code easier to change, test and extend.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="table_wrap"><table><thead><tr><th>Principle</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Single Responsibility</td><td>A class should have one clear reason to change.</td><td>Separate payment processing from notification delivery.</td></tr>
+<tr><td>Open Closed</td><td>Allow extension without repeatedly modifying stable code.</td><td>Add a payment strategy through a new implementation.</td></tr>
+<tr><td>Liskov Substitution</td><td>Subtypes must honor the behavior expected from their base type.</td><td>A replacement implementation should preserve the contract.</td></tr>
+<tr><td>Interface Segregation</td><td>Prefer focused interfaces over large interfaces.</td><td>Separate read and write capabilities when appropriate.</td></tr>
+<tr><td>Dependency Inversion</td><td>High level policy should depend on abstractions.</td><td>Service depends on a repository interface.</td></tr>
+</tbody></table></div>
+<h4>Related principles</h4><div class="checklist">
+<label class="check"><input data-topic="DRY" type="checkbox"/>DRY</label><label class="check"><input data-topic="KISS" type="checkbox"/>KISS</label><label class="check"><input data-topic="YAGNI" type="checkbox"/>YAGNI</label><label class="check"><input data-topic="Separation of concerns" type="checkbox"/>Separation of concerns</label><label class="check"><input data-topic="High cohesion" type="checkbox"/>High cohesion</label><label class="check"><input data-topic="Loose coupling" type="checkbox"/>Loose coupling</label><label class="check"><input data-topic="Dependency injection" type="checkbox"/>Dependency injection</label><label class="check"><input data-topic="Composition over inheritance" type="checkbox"/>Favor composition over inheritance</label>
+</div>
+<h4>Build</h4><p>Design a payment module that supports card, UPI, net banking and wallet payments. Add a new payment type without rewriting the central payment flow.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Payment extensibility</strong><p>Refactor a payment module to support UPI, card and wallet without changing the main checkout flow.</p></div><div class="card"><strong>Notification responsibilities</strong><p>Separate notification creation, channel delivery and template formatting using SRP and dependency inversion.</p></div><div class="card"><strong>Code review exercise</strong><p>Take one tightly coupled class and redesign it using composition, focused interfaces and dependency injection.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="uml class sequence activity state diagram association aggregation composition multiplicity cardinality" id="uml-relationships">
+<div class="phase_head"><div><span class="tag">Communication</span><h3>3. UML and object relationships</h3><p>Represent a design clearly before writing code.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="two" style="margin-top:14px">
+<div class="card"><h4>Class diagram</h4><p>Classes, attributes, methods, inheritance, interfaces, associations and dependencies.</p></div>
+<div class="card"><h4>Sequence diagram</h4><p>Messages exchanged between objects in time order.</p></div>
+<div class="card"><h4>Activity diagram</h4><p>Business workflows, branches, decisions and parallel activities.</p></div>
+<div class="card"><h4>State diagram</h4><p>Object lifecycle, allowed transitions and invalid states.</p></div>
+</div>
+<h4>Object relationships: from weakest to strongest</h4>
+<p>Most LLD relationship questions come down to one thing: does the object only use the other, hold a reference to it, or own its lifetime?</p>
+<div class="table_wrap"><table><thead><tr><th>Relationship</th><th>Meaning</th><th>Lifetime</th><th>UML notation</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Dependency</strong></td><td>Uses another object temporarily, for example as a method parameter or local variable.</td><td>No stored reference.</td><td>Dashed arrow</td><td>OrderService uses a PaymentGateway passed into one method.</td></tr>
+<tr><td><strong>Association</strong></td><td>A lasting "knows about" or "uses a" link between two independent objects.</td><td>Both live independently.</td><td>Solid line, optionally with an arrow</td><td>A Teacher teaches Students; a Driver is assigned to a Cab.</td></tr>
+<tr><td><strong>Aggregation</strong></td><td>A weak "has a" relationship. A whole groups parts that can exist without it.</td><td>Parts outlive the whole.</td><td>Hollow diamond on the whole</td><td>A Team has Players; a Department has Employees.</td></tr>
+<tr><td><strong>Composition</strong></td><td>A strong "owns a" relationship. The whole creates and controls its parts.</td><td>Parts are destroyed with the whole.</td><td>Filled diamond on the whole</td><td>A House has Rooms; an Order has OrderItems.</td></tr>
+<tr><td><strong>Inheritance</strong></td><td>An "is a" relationship between a subtype and its base type.</td><td>Not applicable.</td><td>Solid line with hollow triangle</td><td>Car is a Vehicle.</td></tr>
+<tr><td><strong>Realization</strong></td><td>A class implements an interface.</td><td>Not applicable.</td><td>Dashed line with hollow triangle</td><td>CardPayment implements PaymentMethod.</td></tr>
+</tbody></table></div>
+<div class="callout">Quick test: if deleting the whole should delete the part, use composition. If the part survives and can belong elsewhere, use aggregation. If neither is a "has a" relationship but they collaborate over time, use association. If the link exists only during one call, it is a dependency.</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Implementing relationships in Java<span class="sub_meta">Created inside vs passed in, garbage collection, unmodifiable views</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><ul>
+<li><strong>Dependency:</strong> the other object is a method parameter or local variable only.</li>
+<li><strong>Association:</strong> a field holding a reference to an object created and managed elsewhere, usually injected through the constructor.</li>
+<li><strong>Aggregation:</strong> a collection field of objects passed in from outside, for example <code>team.addPlayer(player)</code>. Removing the team does not affect the players.</li>
+<li><strong>Composition:</strong> the whole creates its parts internally, for example <code>order.addItem(product, qty)</code> builds the OrderItem, and never exposes them for outside reuse (return copies or unmodifiable views).</li>
+<li>Java has garbage collection, so ownership is expressed by who creates and who can reach an object, not by explicit destruction.</li>
+</ul><div class="checklist"><label class="check"><input data-topic="Java: Implementing object relationships" type="checkbox"/>Implement association, aggregation and composition in Java</label></div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>Implementing relationships in C++<span class="sub_meta">Members by value, unique_ptr, references, shared_ptr and weak_ptr</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><ul>
+<li><strong>Dependency:</strong> a function parameter, usually <code>const T&amp;</code>, that is not stored.</li>
+<li><strong>Association:</strong> a non owning reference or raw pointer member (<code>T*</code>) to an object whose lifetime is managed elsewhere; use <code>std::weak_ptr</code> when the other object is shared and may disappear.</li>
+<li><strong>Aggregation:</strong> a container of non owning pointers, or <code>std::shared_ptr</code> when ownership is genuinely shared. The whole must not delete the parts.</li>
+<li><strong>Composition:</strong> parts held by value (<code>std::vector&lt;OrderItem&gt;</code>) or by <code>std::unique_ptr</code>. Their destructors run when the whole is destroyed, which is RAII.</li>
+<li>Choose the member type deliberately: in C++ the declaration itself documents ownership and lifetime.</li>
+</ul><div class="checklist"><label class="check"><input data-topic="C++: Implementing object relationships" type="checkbox"/>Implement association, aggregation and composition in C++</label></div></div></details>
+<h4>Relationship concepts</h4><div class="checklist">
+<label class="check"><input data-topic="One to one relationships" type="checkbox"/>One to one</label><label class="check"><input data-topic="One to many relationships" type="checkbox"/>One to many</label><label class="check"><input data-topic="Many to many relationships" type="checkbox"/>Many to many</label><label class="check"><input data-topic="Aggregation versus composition" type="checkbox"/>Aggregation versus composition</label><label class="check"><input data-topic="Dependency versus association" type="checkbox"/>Dependency versus association</label><label class="check"><input data-topic="Multiplicity and cardinality" type="checkbox"/>Multiplicity and cardinality</label>
+</div>
+<h4>Build</h4><p>Draw class, sequence and state diagrams for a movie booking flow. Keep diagrams readable and focused on the design decisions that matter.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Library ER and UML</strong><p>Draw class and sequence diagrams for borrowing and returning a book. Show multiplicity and object collaboration.</p></div><div class="card"><strong>Order lifecycle</strong><p>Draw a state diagram for an order from creation through payment, dispatch, delivery and cancellation.</p></div><div class="card"><strong>Relationship modelling</strong><p>Model a team and its members using association, aggregation and composition. Explain which relationship fits and why.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="design patterns creational structural behavioral singleton factory abstract factory builder prototype adapter decorator facade proxy composite bridge strategy observer state command chain template iterator mediator" id="design-patterns">
+<div class="phase_head"><div><span class="tag">Reusable solutions</span><h3>4. Design patterns</h3><p>Understand the problem each pattern solves. Do not apply patterns just to make a design look sophisticated.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="pattern_group" style="margin-top:14px"><h4>Creational patterns</h4><div class="chips"><span class="chip">Singleton</span><span class="chip">Factory Method</span><span class="chip">Abstract Factory</span><span class="chip">Builder</span><span class="chip">Prototype</span></div><p>Create objects while controlling or separating construction decisions.</p></div>
+<div class="pattern_group"><h4>Structural patterns</h4><div class="chips"><span class="chip">Adapter</span><span class="chip">Decorator</span><span class="chip">Facade</span><span class="chip">Proxy</span><span class="chip">Composite</span><span class="chip">Bridge</span></div><p>Compose classes and objects into useful structures and simplify interactions.</p></div>
+<div class="pattern_group"><h4>Behavioral patterns</h4><div class="chips"><span class="chip">Strategy</span><span class="chip">Observer</span><span class="chip">State</span><span class="chip">Command</span><span class="chip">Chain of Responsibility</span><span class="chip">Template Method</span><span class="chip">Iterator</span><span class="chip">Mediator</span></div><p>Organize communication, behavior selection and request handling.</p></div>
+<h4>For every pattern, be able to answer</h4><ol><li>What problem does it solve?</li><li>Why is a straightforward implementation insufficient?</li><li>Which classes or interfaces participate?</li><li>What are its benefits and costs?</li><li>Where would it be useful in a real application?</li></ol>
+<h4>Build</h4><p>Implement Strategy for payment or pricing, Observer for event notification, Factory for creating report exporters, and Decorator for adding behavior around a service.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Report exporter factory</strong><p>Use Factory Method to create CSV, JSON and PDF report exporters.</p></div><div class="card"><strong>Pricing strategy</strong><p>Implement Strategy for fixed, percentage and customer specific discounts.</p></div><div class="card"><strong>Notification observers</strong><p>Use Observer to notify multiple subscribers when a report generation job changes state.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="advanced object design domain driven design entities value objects repository service layer DTO dependency injection inversion of control domain model event driven validation spring boot plain c++ service composition root" id="clean-architecture">
+<div class="phase_head"><div><span class="tag">Application architecture</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>5. Advanced object design and clean architecture</h3><p>Connect domain logic to application and infrastructure code without mixing responsibilities.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="checklist" style="margin-top:14px">
+<label class="check"><input data-topic="Domain Driven Design fundamentals" type="checkbox"/>Domain Driven Design fundamentals</label><label class="check"><input data-topic="Entities and value objects" type="checkbox"/>Entities and Value Objects</label>
+<label class="check"><input data-topic="Repository pattern" type="checkbox"/>Repository Pattern</label><label class="check"><input data-topic="Service layer pattern" type="checkbox"/>Service Layer Pattern</label>
+<label class="check"><input data-topic="DTO versus entity" type="checkbox"/>DTO versus Entity</label><label class="check"><input data-topic="Inversion of control" type="checkbox"/>Inversion of Control</label>
+<label class="check"><input data-topic="Domain models" type="checkbox"/>Domain models</label><label class="check"><input data-topic="State management" type="checkbox"/>State management</label>
+<label class="check"><input data-topic="Event driven design" type="checkbox"/>Event driven design</label><label class="check"><input data-topic="Validation and error handling" type="checkbox"/>Validation and error handling</label>
+<label class="check"><input data-topic="Configuration driven design" type="checkbox"/>Configuration driven design</label>
+</div>
+<h4>Typical layered flow</h4><div class="flow">
+<div class="step"><b>Controller</b><p>Receives and validates the transport request.</p></div><div class="flow_arrow">↓</div>
+<div class="step"><b>Service or use case</b><p>Coordinates application behavior and business operations.</p></div><div class="flow_arrow">↓</div>
+<div class="step"><b>Domain model</b><p>Owns business rules and invariants.</p></div><div class="flow_arrow">↓</div>
+<div class="step"><b>Repository interface</b><p>Defines persistence operations needed by the domain or application.</p></div><div class="flow_arrow">↓</div>
+<div class="step"><b>Repository implementation</b><p>Connects the abstraction to a database or external store.</p></div>
+</div>
+<h4>Build</h4><p>Create a small application with controller, service, domain model, repository interface, persistence implementation and tests. Keep business rules out of controllers.</p>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Spring Boot implementation<span class="sub_meta">Controllers, Spring IoC, Spring Data repositories, JUnit and Mockito</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><p>Create a small Spring Boot application with controller, service, domain model, repository interface, persistence implementation and tests. Keep business rules out of controllers.</p><div class="checklist">
+<label class="check"><input data-topic="Java: Spring Boot layered application" type="checkbox"/>Spring Boot layered application</label><label class="check"><input data-topic="Java: Spring IoC and constructor injection" type="checkbox"/>Spring IoC container and constructor injection</label>
+<label class="check"><input data-topic="Java: Spring Data repositories" type="checkbox"/>Spring Data repositories</label><label class="check"><input data-topic="Java: JUnit and Mockito" type="checkbox"/>Unit tests with JUnit and Mockito</label>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>Plain C++ service (no framework)<span class="sub_meta">Composition root in main(), abstract interfaces, smart pointer ownership, test doubles</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><p>Build the same layers as a plain C++ program: a handler that reads requests (from stdin, files or a simple socket loop), a service class, domain classes, an abstract repository and its concrete implementations, wired together by hand in main(). Keep business rules out of the handler.</p><div class="checklist">
+<label class="check"><input data-topic="C++: Composition root in main" type="checkbox"/>Composition root: wire dependencies in main()</label><label class="check"><input data-topic="C++: Interfaces with pure virtual functions" type="checkbox"/>Interfaces as abstract classes with pure virtual functions</label>
+<label class="check"><input data-topic="C++: Constructor injection and ownership" type="checkbox"/>Constructor injection with smart pointers or references</label><label class="check"><input data-topic="C++: In memory and file repositories" type="checkbox"/>In memory and file backed repositories</label>
+<label class="check"><input data-topic="C++: Test doubles and assert tests" type="checkbox"/>Test doubles and assert based tests</label>
+</div></div></details>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Layered task manager</strong><p>Build a task management service with controller, application service, domain model and repository abstraction.</p></div><div class="card"><strong>Value object design</strong><p>Model Money and EmailAddress as value objects with validation and equality behavior.</p></div><div class="card"><strong>Metadata onboarding</strong><p>Design a metadata onboarding workflow with validation, maker checker approval and persistence boundaries.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="database schema normalization indexing sql transaction ACID isolation optimistic pessimistic locking Hibernate ORM JPA JDBC libpq sqlite prepared statements raii transaction" id="database-design">
+<div class="phase_head"><div><span class="tag">Data correctness</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>6. Database and transaction design</h3><p>Design persistence that protects data integrity under normal and concurrent workloads.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="checklist" style="margin-top:14px">
+<label class="check"><input data-topic="Database schema design" type="checkbox"/>Database schema design</label><label class="check"><input data-topic="Primary and foreign keys" type="checkbox"/>Primary and foreign keys</label>
+<label class="check"><input data-topic="Normalization" type="checkbox"/>Normalization</label><label class="check"><input data-topic="Indexing" type="checkbox"/>Indexing and query access paths</label>
+<label class="check"><input data-topic="SQL transactions" type="checkbox"/>SQL transactions</label><label class="check"><input data-topic="ACID properties" type="checkbox"/>ACID properties</label>
+<label class="check"><input data-topic="Isolation levels" type="checkbox"/>Isolation levels</label><label class="check"><input data-topic="Optimistic locking" type="checkbox"/>Optimistic locking</label>
+<label class="check"><input data-topic="Pessimistic locking" type="checkbox"/>Pessimistic locking</label><label class="check"><input data-topic="Database constraints" type="checkbox"/>Database constraints</label>
+</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Java persistence<span class="sub_meta">Hibernate and JPA, @Transactional, @Version, lock modes, JDBC</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="ORM and Hibernate" type="checkbox"/>ORM and Hibernate</label><label class="check"><input data-topic="Java: JPA entity mapping" type="checkbox"/>JPA entity mapping and relationships</label>
+<label class="check"><input data-topic="Java: Transactional boundaries" type="checkbox"/>@Transactional boundaries</label><label class="check"><input data-topic="Java: Optimistic locking with Version" type="checkbox"/>Optimistic locking with @Version</label>
+<label class="check"><input data-topic="Java: Pessimistic lock modes" type="checkbox"/>Pessimistic locking with LockModeType</label><label class="check"><input data-topic="Java: JDBC prepared statements" type="checkbox"/>JDBC and prepared statements</label>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>C++ persistence (no ORM)<span class="sub_meta">Database client APIs, prepared statements, RAII transaction guard, manual mapping</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="C++: Database client APIs" type="checkbox"/>Database client APIs (libpq, SQLite C API)</label><label class="check"><input data-topic="C++: Prepared statements" type="checkbox"/>Prepared statements and parameter binding</label>
+<label class="check"><input data-topic="C++: RAII transaction guard" type="checkbox"/>RAII transaction guard (roll back unless committed)</label><label class="check"><input data-topic="C++: Manual row mapping" type="checkbox"/>Mapping rows to domain objects by hand</label>
+<label class="check"><input data-topic="C++: Version column optimistic locking" type="checkbox"/>Optimistic locking with a version column in SQL</label><label class="check"><input data-topic="C++: Connection lifetime" type="checkbox"/>Connection lifetime and reuse</label>
+</div></div></details>
+<div class="er_notes"><h4>ER diagram (Entity Relationship diagram)</h4><p>An ER diagram models the data structure before tables are implemented. It is especially useful for identifying entities, attributes, keys and relationships. ER diagrams complement UML class diagrams: ERDs focus on persistent data and cardinality, while class diagrams focus on software types, behavior and object relationships.</p><div class="er_item"><strong>Entity</strong><span>A real world concept stored by the system, such as Customer, Order or Product. Usually becomes a table.</span></div><div class="er_item"><strong>Attribute</strong><span>A property of an entity, such as customer_name or order_date. Usually becomes a column.</span></div><div class="er_item"><strong>Primary key (PK)</strong><span>An attribute or set of attributes that uniquely identifies each row.</span></div><div class="er_item"><strong>Foreign key (FK)</strong><span>A column that references a key in another table and represents a relationship.</span></div><div class="er_item"><strong>Cardinality</strong><span>Defines how many records can participate: one to one, one to many, or many to many.</span></div><div class="er_item"><strong>Associative entity</strong><span>Resolves a many to many relationship into two one to many relationships. Example: OrderItem between Order and Product.</span></div><div class="callout">Example: Customer (1) to (many) Order. Order (1) to (many) OrderItem. Product (1) to (many) OrderItem. This resolves the many to many relationship between Order and Product. Mark PK and FK fields, optionality and relationship cardinality on the diagram.</div></div>
+<h4>Design exercise: movie seat booking</h4><p>Two customers attempt to reserve the same seat. Design the transaction and locking approach so that only one reservation succeeds, duplicate bookings are prevented and failed transactions do not leave inconsistent data.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>ER diagram for booking</strong><p>Create an ER diagram for users, movies, theatres, screens, seats, shows, bookings and payments. Mark primary keys, foreign keys and cardinalities.</p></div><div class="card"><strong>Schema and normalization</strong><p>Design tables for a library system. Normalize the schema and explain where denormalization might be justified.</p></div><div class="card"><strong>Concurrent seat booking</strong><p>Implement a transaction that prevents two users from booking the same seat. Compare optimistic and pessimistic locking.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="multithreading concurrency process thread lifecycle synchronization race condition deadlock locks atomic ExecutorService CompletableFuture concurrent collections producer consumer read write lock std::thread mutex condition_variable atomic future promise shared_mutex" id="concurrency">
+<div class="phase_head"><div><span class="tag">Concurrency</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>7. Multithreading and concurrency</h3><p>Understand what happens when multiple threads access shared state.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="checklist" style="margin-top:14px">
+<label class="check"><input data-topic="Process versus thread" type="checkbox"/>Process versus thread</label><label class="check"><input data-topic="Thread lifecycle" type="checkbox"/>Thread lifecycle</label>
+<label class="check"><input data-topic="Synchronization" type="checkbox"/>Synchronization</label><label class="check"><input data-topic="Race conditions" type="checkbox"/>Race conditions</label>
+<label class="check"><input data-topic="Deadlocks" type="checkbox"/>Deadlocks and prevention</label><label class="check"><input data-topic="Locks" type="checkbox"/>Locks</label>
+<label class="check"><input data-topic="Atomic variables" type="checkbox"/>Atomic variables</label><label class="check"><input data-topic="Producer consumer" type="checkbox"/>Producer and Consumer</label>
+<label class="check"><input data-topic="Read write lock" type="checkbox"/>Read Write Lock</label>
+</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>java.util.concurrent<span class="sub_meta">ExecutorService, CompletableFuture, concurrent collections, synchronized/volatile, JMM</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="ExecutorService" type="checkbox"/>ExecutorService and thread pools</label><label class="check"><input data-topic="CompletableFuture" type="checkbox"/>CompletableFuture</label>
+<label class="check"><input data-topic="Concurrent collections" type="checkbox"/>Concurrent collections</label><label class="check"><input data-topic="Java: synchronized and volatile" type="checkbox"/>synchronized and volatile</label>
+<label class="check"><input data-topic="Java: ReentrantLock and ReadWriteLock" type="checkbox"/>ReentrantLock and ReentrantReadWriteLock</label><label class="check"><input data-topic="Java: Memory model happens before" type="checkbox"/>Java Memory Model and happens before</label>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>C++ standard concurrency<span class="sub_meta">std::thread, mutexes and locks, condition_variable, atomics, futures, thread pools</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="C++: std::thread and jthread" type="checkbox"/>std::thread and std::jthread</label><label class="check"><input data-topic="C++: mutex and lock guards" type="checkbox"/>std::mutex with lock_guard, unique_lock and scoped_lock</label>
+<label class="check"><input data-topic="C++: condition_variable" type="checkbox"/>std::condition_variable</label><label class="check"><input data-topic="C++: atomic and memory ordering" type="checkbox"/>std::atomic and memory ordering</label>
+<label class="check"><input data-topic="C++: shared_mutex" type="checkbox"/>std::shared_mutex for read write locking</label><label class="check"><input data-topic="C++: async future promise" type="checkbox"/>std::async, std::future and std::promise</label>
+<label class="check"><input data-topic="C++: Hand written thread pool" type="checkbox"/>Writing a thread pool (no standard executor)</label><label class="check"><input data-topic="C++: Memory model and data races" type="checkbox"/>C++ memory model: data races are undefined behavior</label>
+</div></div></details>
+<h4>Practice scenarios</h4><ul><li>Two users transfer money at the same time.</li><li>Many users try to book one seat.</li><li>Multiple workers process messages from a queue.</li><li>Inventory is updated by simultaneous orders.</li></ul>
+<div class="callout">Thread safety inside one process (one JVM or one C++ program) is not the same as coordination across multiple application instances. Learn when a local lock is sufficient and when database constraints or distributed coordination are needed.</div>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Thread safe counter</strong><p>Implement a counter that is safely incremented by multiple threads in Java/C++.</p></div><div class="card"><strong>Producer consumer</strong><p>Build a bounded producer consumer queue and handle shutdown cleanly.</p></div><div class="card"><strong>Concurrent inventory</strong><p>Design inventory reservation when multiple orders attempt to purchase the final available item.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="API REST HTTP methods status codes DTO validation authentication authorization pagination sorting idempotency versioning rate limiting logging monitoring external integration spring mvc controlleradvice sockets json" id="api-backend">
+<div class="phase_head"><div><span class="tag">Backend engineering</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>8. API and backend architecture</h3><p>Expose designed behavior safely and consistently to other components and clients.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="checklist" style="margin-top:14px">
+<label class="check"><input data-topic="REST API design" type="checkbox"/>REST API design</label><label class="check"><input data-topic="HTTP methods and status codes" type="checkbox"/>HTTP methods and status codes</label>
+<label class="check"><input data-topic="Request and response DTOs" type="checkbox"/>Request and response DTOs</label><label class="check"><input data-topic="Input validation" type="checkbox"/>Input validation</label>
+<label class="check"><input data-topic="Authentication and authorization" type="checkbox"/>Authentication and authorization</label><label class="check"><input data-topic="Pagination and sorting" type="checkbox"/>Pagination and sorting</label>
+<label class="check"><input data-topic="API idempotency" type="checkbox"/>Idempotency</label><label class="check"><input data-topic="API versioning" type="checkbox"/>API versioning</label>
+<label class="check"><input data-topic="Centralized exception handling" type="checkbox"/>Centralized exception handling</label><label class="check"><input data-topic="Rate limiting" type="checkbox"/>Rate limiting</label>
+<label class="check"><input data-topic="Logging and monitoring" type="checkbox"/>Logging and monitoring</label><label class="check"><input data-topic="External service integration" type="checkbox"/>External service integration</label>
+</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Spring web APIs<span class="sub_meta">@RestController, Bean Validation, @ControllerAdvice, Spring Security, Pageable</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="Java: RestController and mappings" type="checkbox"/>@RestController and request mappings</label><label class="check"><input data-topic="Java: Bean Validation" type="checkbox"/>Bean Validation with @Valid</label>
+<label class="check"><input data-topic="Java: ControllerAdvice" type="checkbox"/>@ControllerAdvice exception handling</label><label class="check"><input data-topic="Java: Spring Security" type="checkbox"/>Spring Security basics</label>
+<label class="check"><input data-topic="Java: Pageable" type="checkbox"/>Pagination and sorting with Pageable</label>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>Plain C++ HTTP service (no framework)<span class="sub_meta">Request parsing and routing, JSON, validation results, error mapping, idempotency store</span><span class="sub_meta sub_count"></span><span class="untracked_note">not tracked</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="C++: HTTP parsing and routing" type="checkbox"/>HTTP request parsing and routing over sockets</label><label class="check"><input data-topic="C++: JSON serialization" type="checkbox"/>JSON serialization (hand written or a single header library)</label>
+<label class="check"><input data-topic="C++: Validation results" type="checkbox"/>Validation returning error results (std::expected or error codes)</label><label class="check"><input data-topic="C++: Error to status mapping" type="checkbox"/>Central error to status code mapping</label>
+<label class="check"><input data-topic="C++: Idempotency key store" type="checkbox"/>Idempotency key store guarded by a mutex</label>
+</div></div></details>
+<h4>Build</h4><p>Design APIs for payment, order, notification, user management and inventory services. Include request validation, meaningful status codes, error responses and duplicate request handling.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Order API</strong><p>Design create, retrieve, cancel and list APIs with validation, pagination and consistent error responses.</p></div><div class="card"><strong>Idempotent payment endpoint</strong><p>Design an API that safely handles client retries without charging a customer twice.</p></div><div class="card"><strong>Report generation API</strong><p>Design submit, status, download and cancel endpoints for asynchronous report generation.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="production reliability caching retry circuit breaker rate limiter message queue idempotency distributed locking event driven outbox saga observability fault tolerance" id="production-design">
+<div class="phase_head"><div><span class="tag">Production readiness</span><h3>9. Advanced production design</h3><p>Account for failures, retries, asynchronous work and multiple service instances.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="table_wrap" style="margin-top:14px"><table><thead><tr><th>Concept</th><th>Why it matters</th><th>Design question</th></tr></thead><tbody>
+<tr><td>Caching</td><td>Reduce repeated work and database load.</td><td>What is the invalidation strategy?</td></tr>
+<tr><td>Retry mechanism</td><td>Recover from transient failures.</td><td>Which failures are safe to retry?</td></tr>
+<tr><td>Circuit breaker</td><td>Stop repeated calls to an unhealthy dependency.</td><td>When should calls resume?</td></tr>
+<tr><td>Rate limiter</td><td>Protect services from excessive requests.</td><td>Which algorithm and scope are appropriate?</td></tr>
+<tr><td>Message queues</td><td>Decouple producers and consumers.</td><td>How are delivery and processing failures handled?</td></tr>
+<tr><td>Idempotency</td><td>Prevent duplicate effects.</td><td>How is a request or event uniquely identified?</td></tr>
+<tr><td>Distributed locking</td><td>Coordinate work across instances.</td><td>What happens when a lease expires?</td></tr>
+<tr><td>Outbox pattern</td><td>Reliably publish events related to database changes.</td><td>How are unpublished events recovered?</td></tr>
+<tr><td>Saga pattern</td><td>Coordinate multi step distributed business operations.</td><td>What compensates a failed step?</td></tr>
+<tr><td>Observability and fault tolerance</td><td>Diagnose behavior and survive component failures.</td><td>Can a request be traced end to end?</td></tr>
+</tbody></table></div>
+<p>Study these concepts at the level needed to make good component and workflow decisions. Deeper service topology and infrastructure design belongs to HLD.</p>
+<details class="sub practice_sub"><summary>Practice after this topic<span class="sub_meta">3 problems</span></summary><div class="sub_body"><p>Solve these before moving to the next module. For each problem, write assumptions, draw the relevant diagrams, implement the core flow in Java/C++, and test edge cases.</p><div class="practice_grid"><div class="card"><strong>Reliable message consumer</strong><p>Design retry, dead letter handling and idempotency for a message consumer.</p></div><div class="card"><strong>Chunk streaming workflow</strong><p>Design chunk publication, acknowledgement, replay and reconciliation for a large data delivery job.</p></div><div class="card"><strong>Resilient external integration</strong><p>Apply timeout, retry and circuit breaker behavior to a service calling an unreliable dependency.</p></div></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="interview workflow steps clarify requirements entities relations owns uses classes fields methods interfaces solid refactor pattern api edge cases double booking payment failure timeout implement test parking lot" id="workflow">
+<div class="phase_head"><div><span class="tag">Repeatable method</span><h3>10. LLD interview workflow</h3><p>Use this sequence for almost every design question. Clarify the scope before drawing classes or writing code.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="callout"><strong>Short version:</strong> Clarify → Find entities → Draw relations → Write classes → Apply SOLID → Add a pattern (only if needed) → Define APIs → Handle edge cases → Implement and test.</div>
+<div class="three">
+<div class="step"><b><span class="num">1</span>Clarify requirements</b><p>Ask questions before you design. Identify functional requirements, constraints, actors and important edge cases.</p></div>
+<div class="step"><b><span class="num">2</span>Identify core entities</b><p>Find the domain objects and their responsibilities. Example for movie booking: User, Movie, Seat, Booking, Payment.</p></div>
+<div class="step"><b><span class="num">3</span>Draw relations</b><p>Map the relationships between entities: who owns whom (composition, aggregation) and who uses whom (association, dependency). Note multiplicity.</p></div>
+<div class="step"><b><span class="num">4</span>Write classes</b><p>Define fields, methods and interfaces. Choose classes, interfaces, abstract classes, enums and object ownership.</p></div>
+<div class="step"><b><span class="num">5</span>Apply SOLID</b><p>Refactor what feels heavy. Separate responsibilities and keep dependencies explicit and replaceable.</p></div>
+<div class="step"><b><span class="num">6</span>Add a pattern only if needed</b><p>Use a pattern only when it makes a real design problem easier to solve.</p></div>
+<div class="step"><b><span class="num">7</span>Define APIs and workflows</b><p>Describe operations, inputs, outputs, validation and object interactions.</p></div>
+<div class="step"><b><span class="num">8</span>Handle edge cases</b><p>Consider concurrency, invalid states, duplicate requests, timeouts and failures. Examples: double booking, payment failure, timeout.</p></div>
+<div class="step"><b><span class="num">9</span>Implement and test</b><p>Write clean code, test core scenarios and explain the tradeoffs you made.</p></div>
+</div>
+<h4>Example: Parking Lot starting model</h4>
+<div class="card"><pre class="tree">ParkingLot
+  └── ParkingFloor
+       └── ParkingSpot
+
+Vehicle
+  ├── Car
+  ├── Bike
+  └── Truck
+
+ParkingTicket
+ParkingStrategy
+FeeCalculator</pre><p>Explore how the design changes when electric vehicle spots are introduced, pricing rules change, allocation strategies vary or two vehicles attempt to acquire the same spot.</p></div>
+</div>
+</article>
+</section>
+
+<section id="prep">
+<div class="section_intro"><div class="eyebrow">Practice and preparation</div><h2>Practice, interviews and resources</h2><p>Expand a section to view problems, real world exercises, interview topics and references.</p></div>
+
+<article class="phase" data-search="practice problem bank parking lot library vending machine atm movie ticket expense sharing e commerce elevator food delivery cab notification inventory lru lfu rate limiter logger file system task scheduler in memory database message queue web crawler url shortener" id="practice">
+<div class="phase_head"><div><span class="tag">Hands on work</span><h3>LLD practice problem bank</h3><p>This is the consolidated problem bank for revision. Each learning module also has its own focused problems immediately after its content, so solve those before moving forward.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<details class="sub"><summary>Level 1: Basic object design<span class="sub_meta">4 problems</span></summary><div class="sub_body"><div class="two" style="margin-top:12px">
+<div class="card"><strong>Parking Lot</strong><p>Vehicle types, floors, spots, tickets, allocation and fee calculation.</p></div>
+<div class="card"><strong>Library Management</strong><p>Books, members, borrowing, returns, reservations and availability.</p></div>
+<div class="card"><strong>Vending Machine</strong><p>Inventory, payment, change, state transitions and invalid operations.</p></div>
+<div class="card"><strong>ATM</strong><p>Accounts, authentication, withdrawals, limits and transaction records.</p></div>
+</div></div></details>
+<details class="sub"><summary>Level 2: Intermediate design<span class="sub_meta">4 problems</span></summary><div class="sub_body"><div class="two" style="margin-top:12px">
+<div class="card"><strong>Movie Ticket Booking</strong><p>Shows, seats, temporary locks, booking confirmation and payment.</p></div>
+<div class="card"><strong>Expense Sharing</strong><p>Groups, expenses, split strategies, balances and settlements.</p></div>
+<div class="card"><strong>E Commerce</strong><p>Catalog, cart, orders, inventory, payment and returns.</p></div>
+<div class="card"><strong>Elevator System</strong><p>Requests, scheduling, direction, capacity and state management.</p></div>
+</div></div></details>
+<details class="sub"><summary>Level 3: Advanced business systems<span class="sub_meta">4 problems</span></summary><div class="sub_body"><div class="two" style="margin-top:12px">
+<div class="card"><strong>Food Delivery</strong><p>Orders, restaurants, delivery assignment, status and cancellation.</p></div>
+<div class="card"><strong>Cab Booking</strong><p>Driver matching, trip lifecycle, pricing and location updates.</p></div>
+<div class="card"><strong>Notification System</strong><p>Email, SMS, push, preferences, retries and delivery status.</p></div>
+<div class="card"><strong>Inventory Management</strong><p>Warehouses, reservations, stock movement and reconciliation.</p></div>
+</div></div></details>
+<details class="sub"><summary>Level 4: Component and infrastructure design<span class="sub_meta">10 problems</span></summary><div class="sub_body"><div class="table_wrap" style="margin-top:12px"><table><thead><tr><th>Problem</th><th>Concepts practiced</th></tr></thead><tbody>
+<tr><td>LRU Cache</td><td>HashMap and doubly linked list</td></tr>
+<tr><td>LFU Cache</td><td>Frequency tracking and eviction</td></tr>
+<tr><td>Rate Limiter</td><td>Token Bucket and Sliding Window</td></tr>
+<tr><td>Logger</td><td>Chain of Responsibility and levels</td></tr>
+<tr><td>File System</td><td>Composite pattern and tree structures</td></tr>
+<tr><td>Task Scheduler</td><td>Queues, execution and concurrency</td></tr>
+<tr><td>In Memory Database</td><td>Storage, indexing and query operations</td></tr>
+<tr><td>Message Queue</td><td>Producer Consumer and delivery semantics</td></tr>
+<tr><td>Web Crawler</td><td>Scheduling, deduplication and concurrency</td></tr>
+<tr><td>URL Shortener</td><td>Identifier generation, persistence and lookup</td></tr>
+</tbody></table></div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="real world design exercises report query builder metadata onboarding chunk delivery message processing job scheduling purge asynchronous report streaming replay reconciliation" id="realwork">
+<div class="phase_head"><div><span class="tag">Apply your engineering experience</span><h3>Real world design exercises</h3><p>Use familiar backend workflows as case studies. Reconstruct the design from requirements, not from the existing implementation.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<details class="sub"><summary>Business problems<span class="sub_meta">7 exercises</span></summary><div class="sub_body"><div class="table_wrap" style="margin-top:12px"><table><thead><tr><th>Business problem</th><th>Components to consider</th><th>Design questions</th></tr></thead><tbody>
+<tr><td>Dynamic report query builder</td><td>QueryDefinition, TableMetadata, Field, Filter, QueryBuilder, Dialect</td><td>How can new databases or operators be supported without scattering conditional logic?</td></tr>
+<tr><td>Metadata onboarding and promotion</td><td>Template, MetadataValidator, PromotionRequest, Approval, AuditRecord</td><td>How are validation, maker checker approval and transactional updates separated?</td></tr>
+<tr><td>Chunk based data delivery</td><td>StreamingJob, Chunk, Publisher, AcknowledgementHandler, ReplayManager, ReconciliationService</td><td>How are chunk states, acknowledgements, replay and duplicate delivery handled?</td></tr>
+<tr><td>Message processing framework</td><td>Message, Consumer, Handler, RetryPolicy, DeadLetterQueue, IdempotencyStore</td><td>How do you prevent duplicate side effects and isolate poison messages?</td></tr>
+<tr><td>Job scheduling engine</td><td>Job, Trigger, Scheduler, Executor, JobStore, MisfirePolicy</td><td>How are schedules, retries, overlapping runs and missed executions represented?</td></tr>
+<tr><td>Customer data purge workflow</td><td>PurgeRequest, Task, Workflow, Connector, AuditLog, RecoveryHandler</td><td>How do you track progress, partial failure, retry and auditability?</td></tr>
+<tr><td>Asynchronous report generation</td><td>ReportRequest, Job, Worker, FileStore, StatusTracker, Notification</td><td>How do you handle long running work, cancellation, status and file expiry?</td></tr>
+</tbody></table></div></div></details>
+<details class="sub"><summary>Deep dive: chunk based streaming<span class="sub_meta">6 topics</span></summary><div class="sub_body">
+<p>Model a streaming workflow with explicit chunk states and transitions. Define which component owns each transition. Decide how an acknowledgement is correlated, how replay is requested, and how reconciliation distinguishes delivered data from missing data.</p>
+<div class="checklist">
+<label class="check"><input data-topic="Model chunk lifecycle states" type="checkbox"/>Model chunk lifecycle states</label>
+<label class="check"><input data-topic="Define acknowledgement ownership" type="checkbox"/>Define acknowledgement ownership</label>
+<label class="check"><input data-topic="Prevent duplicate processing" type="checkbox"/>Prevent duplicate processing</label>
+<label class="check"><input data-topic="Design replay behavior" type="checkbox"/>Design replay behavior</label>
+<label class="check"><input data-topic="Design reconciliation" type="checkbox"/>Design reconciliation</label>
+<label class="check"><input data-topic="Test partial failure recovery" type="checkbox"/>Test partial failure recovery</label>
+</div></div></details>
+</div>
+</article>
+
+<article class="phase" data-search="interview readiness oop principles interface abstract class composition inheritance solid dependency injection factory strategy observer pub sub singleton design questions splitwise elevator thread safe duplicate payment concurrent booking testable" id="interviews">
+<div class="phase_head"><div><span class="tag">Interview readiness</span><h3>What to prepare and demonstrate</h3><p>Interviewers assess fundamentals, design reasoning and implementation quality. Practice explaining decisions, not just producing a diagram.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="two" style="margin-top:14px">
+<div class="card"><h3>OOP and principles</h3><ul><li>Interface versus abstract class</li><li>Composition versus inheritance</li><li>SOLID with practical examples</li><li>Dependency Injection</li><li>Factory versus Strategy</li><li>Observer versus Pub Sub</li><li>Thread safe Singleton</li></ul></div>
+<div class="card"><h3>Common design questions</h3><ul><li>Parking Lot</li><li>Splitwise</li><li>Elevator</li><li>Movie Booking</li><li>ATM</li><li>LRU Cache</li><li>Rate Limiter</li><li>Notification Service</li></ul></div>
+</div>
+<details class="sub"><summary>Advanced discussion questions<span class="sub_meta">6 questions</span></summary><div class="sub_body"><div class="checklist">
+<label class="check"><input data-topic="Explain thread safety" type="checkbox"/>How would you make a class thread safe?</label>
+<label class="check"><input data-topic="Prevent duplicate payment" type="checkbox"/>How would you prevent duplicate payment processing?</label>
+<label class="check"><input data-topic="Handle concurrent booking" type="checkbox"/>How would you handle concurrent booking?</label>
+<label class="check"><input data-topic="Extend without modification" type="checkbox"/>How would you extend a system without changing stable code?</label>
+<label class="check"><input data-topic="Design testable components" type="checkbox"/>How would you make components testable?</label>
+<label class="check"><input data-topic="Recover distributed workflow" type="checkbox"/>How would you recover a failed distributed workflow?</label>
+</div></div></details>
+<div class="callout"><strong>A good interview answer demonstrates:</strong> clear assumptions, focused requirements, sensible class boundaries, correct object interactions, appropriate patterns, edge case handling, testability and an explanation of tradeoffs.</div>
+</div>
+</article>
+
+<article class="phase" data-search="resources refactoring guru head first design patterns fowler neetcode java documentation dev.java effective java cppreference effective modern c++ tour of c++" id="resources">
+<div class="phase_head"><div><span class="tag">Reference shelf</span><span class="badge java">Java</span> <span class="badge cpp">C++</span><h3>Recommended learning resources</h3><p>Use a small set of resources consistently. Spend more time implementing than collecting courses.</p></div><span class="muted">＋</span></div>
+<div class="phase_body">
+<div class="two" style="margin-top:14px">
+<div class="resource"><h3>Refactoring Guru</h3><p>Visual explanations of design patterns, SOLID and refactoring.</p><a href="https://refactoring.guru/design-patterns" rel="noopener" target="_blank">Study design patterns</a></div>
+<div class="resource"><h3>Head First Design Patterns</h3><p>A practical book for understanding why patterns exist and when to use them.</p><span class="muted small">Book reference</span></div>
+<div class="resource"><h3>Refactoring by Martin Fowler</h3><p>Learn how to improve existing code while preserving behavior.</p><span class="muted small">Book reference</span></div>
+<div class="resource"><h3>NeetCode</h3><p>Practice data structures and algorithms that support LLD implementation.</p><a href="https://neetcode.io/" rel="noopener" target="_blank">Practice problems</a></div>
+</div>
+<details class="sub lang java" data-lang="java"><summary><span class="badge java">Java</span>Java resources<span class="sub_meta">Official documentation, Effective Java</span></summary><div class="sub_body"><div class="two" style="margin-top:12px">
+<div class="resource"><h3>Java documentation</h3><p>Official learning material for Java language features and APIs.</p><a href="https://dev.java/learn/" rel="noopener" target="_blank">Learn Java</a></div>
+<div class="resource"><h3>Effective Java by Joshua Bloch</h3><p>Idiomatic Java: object creation, equals and hashCode, generics, immutability and concurrency.</p><span class="muted small">Book reference</span></div>
+</div></div></details>
+<details class="sub lang cpp" data-lang="cpp"><summary><span class="badge cpp">C++</span>C++ resources<span class="sub_meta">cppreference, Effective Modern C++, A Tour of C++</span></summary><div class="sub_body"><div class="two" style="margin-top:12px">
+<div class="resource"><h3>C++ reference</h3><p>Use the language reference for classes, object lifetime, inheritance, templates, standard library containers, concurrency and modern C++ features.</p><a href="https://en.cppreference.com/w/" rel="noopener" target="_blank">Learn C++</a></div>
+<div class="resource"><h3>Effective Modern C++ by Scott Meyers</h3><p>Move semantics, smart pointers, lambdas and the concurrency API in C++11 and C++14.</p><span class="muted small">Book reference</span></div>
+<div class="resource"><h3>A Tour of C++ by Bjarne Stroustrup</h3><p>A compact overview of modern C++ for programmers coming from other languages.</p><span class="muted small">Book reference</span></div>
+</div></div></details>
+</div>
+</article>
+</section>
+
+<section id="done">
+<div class="section_intro"><div class="eyebrow">Definition of done</div><h2>When are you ready to move on?</h2></div>
+<div class="checklist">
+<label class="check"><input data-topic="Explain concept without notes" type="checkbox"/>I can explain the concept without reading notes.</label>
+<label class="check"><input data-topic="Implement in Java or C++" type="checkbox"/>I can implement it in Java/C++.</label>
+<label class="check"><input data-topic="Explain tradeoffs" type="checkbox"/>I can explain benefits, limitations and tradeoffs.</label>
+<label class="check"><input data-topic="Apply to real problem" type="checkbox"/>I can identify a real problem where it is useful.</label>
+<label class="check"><input data-topic="Test edge cases" type="checkbox"/>I can test normal, failure and boundary scenarios.</label>
+<label class="check"><input data-topic="Discuss in interview" type="checkbox"/>I can discuss it clearly in an interview.</label>
+</div>
+</section>
+<footer>LLD Learning Roadmap · Progress is stored locally in this browser. Export your progress before changing browsers or devices.</footer>
+</main></div>
+<script>
+(function(){
+ const root=document.documentElement;
+ const themeButton=document.getElementById('themeButton');
+ const savedTheme=localStorage.getItem('lld_theme')||'light';
+ root.dataset.theme=savedTheme;
+ function updateThemeButton(){themeButton.textContent=root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme'}
+ updateThemeButton();
+ themeButton.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('lld_theme',root.dataset.theme);updateThemeButton()});
+
+ // Progress tracking. Topics inside a Java or C++ block count only when that language is tracked.
+ const boxes=[...document.querySelectorAll('input[type="checkbox"][data-topic]')];
+ const key='lld_roadmap_progress_v1';
+ const trackKey='lld_track';
+ let track=localStorage.getItem(trackKey)||'both';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){saved={}}
+ function langOf(b){const l=b.closest('[data-lang]');return l?l.dataset.lang:null}
+ function counted(b){const l=langOf(b);return !l||track==='both'||l===track}
+ boxes.forEach(box=>{box.checked=!!saved[box.dataset.topic];box.addEventListener('change',()=>{saved[box.dataset.topic]=box.checked;localStorage.setItem(key,JSON.stringify(saved));updateProgress()})});
+ function updateProgress(){
+  const tracked=boxes.filter(counted);const done=tracked.filter(b=>b.checked).length;const total=tracked.length;const pct=total?Math.round(done/total*100):0;
+  document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressLabel').textContent=pct+'% complete';document.getElementById('doneCount').textContent=done;document.getElementById('totalCount').textContent=total;
+  document.querySelectorAll('details.lang').forEach(d=>{const c=d.querySelector('.sub_count');if(!c)return;const bs=[...d.querySelectorAll('input[data-topic]')];c.textContent=bs.filter(b=>b.checked).length+'/'+bs.length+' done'});
+ }
+ function applyTrack(){
+  document.querySelectorAll('.track_switch button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.track===track)));
+  document.querySelectorAll('details.lang').forEach(d=>d.classList.toggle('untracked',track!=='both'&&d.dataset.lang!==track));
+  updateProgress();
+ }
+ document.querySelectorAll('.track_switch button').forEach(btn=>btn.addEventListener('click',()=>{track=btn.dataset.track;localStorage.setItem(trackKey,track);applyTrack()}));
+ applyTrack();
+ document.getElementById('resetButton').addEventListener('click',()=>{if(!confirm('Reset all learning progress on this device?'))return;boxes.forEach(b=>b.checked=false);saved={};localStorage.removeItem(key);updateProgress()});
+ document.getElementById('exportButton').addEventListener('click',()=>{const tracked=boxes.filter(counted);const data={exportedAt:new Date().toISOString(),trackedLanguage:track,completedTopics:boxes.filter(b=>b.checked).map(b=>b.dataset.topic),trackedTopics:tracked.length,totalTopics:boxes.length};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lld-learning-progress.json';a.click();URL.revokeObjectURL(url)});
+
+ // Collapsible modules
+ function setPhase(phase,open){const head=phase.querySelector('.phase_head');phase.querySelector('.phase_body').hidden=!open;head.querySelector('span:last-child').textContent=open?'−':'＋';head.setAttribute('aria-expanded',String(open))}
+ document.querySelectorAll('.phase').forEach(phase=>{
+  const head=phase.querySelector('.phase_head');head.tabIndex=0;head.setAttribute('role','button');
+  const toggle=()=>setPhase(phase,phase.querySelector('.phase_body').hidden);
+  head.addEventListener('click',toggle);
+  head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+  setPhase(phase,false);
+ });
+ document.getElementById('expandAll').addEventListener('click',()=>document.querySelectorAll('.phase').forEach(p=>setPhase(p,true)));
+ document.getElementById('collapseAll').addEventListener('click',()=>document.querySelectorAll('.phase').forEach(p=>{setPhase(p,false);p.querySelectorAll('details').forEach(d=>d.open=false)}));
+ document.getElementById('topicSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.phase').forEach(p=>{const match=!q||(p.textContent+' '+(p.dataset.search||'')).toLowerCase().includes(q);p.hidden=!match;if(q&&match){setPhase(p,true);p.querySelectorAll('details').forEach(d=>{if(d.textContent.toLowerCase().includes(q))d.open=true})}})});
+
+ // Sidebar: open the linked module and highlight the current section
+ const links=[...document.querySelectorAll('.sidebar a')];
+ function openTarget(hash){const t=hash&&document.querySelector(hash);if(t&&t.classList.contains('phase')){t.hidden=false;setPhase(t,true)}}
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openTarget(a.getAttribute('href'))));
+ if(location.hash)openTarget(location.hash);
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ function setActive(){let current=targets[0];for(const t of targets){if(!t.hidden&&t.getBoundingClientRect().top<=120)current=t}links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id))}
+ window.addEventListener('scroll',setActive,{passive:true});setActive();
+
+ // Print everything expanded, then restore
+ let printState=null;
+ window.addEventListener('beforeprint',()=>{printState={phases:[...document.querySelectorAll('.phase_body')].map(b=>b.hidden),details:[...document.querySelectorAll('details')].map(d=>d.open)};document.querySelectorAll('.phase_body').forEach(b=>b.hidden=false);document.querySelectorAll('details').forEach(d=>d.open=true)});
+ window.addEventListener('afterprint',()=>{if(!printState)return;document.querySelectorAll('.phase_body').forEach((b,i)=>b.hidden=printState.phases[i]);document.querySelectorAll('details').forEach((d,i)=>d.open=printState.details[i]);printState=null});
+})();
+</script>
+</body>
+</html>
